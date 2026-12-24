@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Stack from '@/components/Stack'
 import { categories, inCategory } from '@/content/projects'
+import { meta } from '@/lib/seo'
 
 type Props = { params: Promise<{ category: string }> }
 
@@ -12,7 +13,7 @@ export const generateStaticParams = () => categories.map((c) => ({ category: c.i
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params
   const c = categories.find((x) => x.id === category)
-  return c ? { title: c.name, description: c.line } : {}
+  return c ? meta({ title: c.name, path: `/work/${c.id}`, description: `${c.line} Work by Parth Padhiar.` }) : {}
 }
 
 export default async function Room({ params }: Props) {

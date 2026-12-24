@@ -133,7 +133,7 @@ export default function Act({ projects }: { projects: Featured[] }) {
           </div>
           <div className="hero-copy">
             <RoleFlap />
-            <p>I build the half of a product you see, and the half you don’t.</p>
+            <p>I turn ideas into websites and apps that people enjoy using.</p>
             <a
               href="#work"
               className="button"
@@ -142,7 +142,7 @@ export default function Act({ projects }: { projects: Featured[] }) {
                 glideTo('work')
               }}
             >
-              See the work
+              See my works
             </a>
           </div>
         </div>
@@ -158,7 +158,7 @@ export default function Act({ projects }: { projects: Featured[] }) {
                 <p className="work-role">{p.role}</p>
                 <p className="work-links">
                   <Link className="button" href={`/projects/${p.slug}`} aria-label={`Read about ${p.name}`}>Read the story</Link>
-                  <a className="link" href={p.links[0].href} target="_blank" rel="noreferrer">{p.links[0].label}</a>
+                  {p.links?.[0] && <a className="link" href={p.links[0].href} target="_blank" rel="noreferrer">{p.links[0].label}</a>}
                 </p>
               </div>
             </article>

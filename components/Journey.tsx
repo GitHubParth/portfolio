@@ -126,8 +126,8 @@ export default function Journey() {
         </div>
         <div ref={board} className="board wrap">
           <svg className="board-line" aria-hidden="true">
-            <path ref={line} fill="none" stroke="var(--mid)" strokeWidth="3" strokeLinecap="round" />
-            <circle ref={dot} r="13" fill="var(--mid)" className="board-dot" />
+            <path ref={line} fill="none" stroke="var(--both)" strokeWidth="3" strokeLinecap="round" />
+            <circle ref={dot} r="13" fill="var(--both)" className="board-dot" />
           </svg>
           <Rise className="board-phone">
             <Image src="/work/phone.webp" alt="A sample Movie Premiere invitation on WhatsApp, answered with I’ll be there" width={482} height={961} sizes="260px" />

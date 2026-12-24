@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
 import Ask from '@/components/Ask'
 import Latest from '@/components/Latest'
 import Wall from '@/components/Wall'
 import { projects } from '@/content/projects'
+import { meta } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Work', description: `${projects.length} projects: products, websites, mobile apps and work with models and data.` }
+export const metadata = meta({ title: 'Work', path: '/work', description: `${projects.length} projects by Parth Padhiar: products, websites, mobile apps, and work with models and data.` })
 export const revalidate = 86400
 
 export default function Work() {

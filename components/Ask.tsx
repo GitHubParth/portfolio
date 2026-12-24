@@ -18,7 +18,7 @@ export default function Ask() {
   useEffect(() => {
     const el = root.current!, c = cv.current
     if (reduced || !c) return
-    const paint = (p: number) => paintRift(c, p, getComputedStyle(c).color, getComputedStyle(c).getPropertyValue('--sage'), innerWidth < 760 ? 24 : 36)
+    const paint = (p: number) => paintRift(c, p, getComputedStyle(c).color, getComputedStyle(c).getPropertyValue('--metal'), innerWidth < 760 ? 24 : 36)
     const st = ScrollTrigger.create({
       trigger: el, start: 'top 92%', end: 'top 48%',
       onUpdate: (s) => paint(s.progress), onRefresh: (s) => paint(s.progress),
@@ -30,7 +30,7 @@ export default function Ask() {
       <div className="wrap">
         <h2>Got half an idea?</h2>
         <div>
-          <p className="lead">Bring it. I can design the half people see, build the half they don’t, and put both in their hands.</p>
+          <p className="lead">Bring it. I can design it, build it and put it in people’s hands.</p>
           <Link className="button" href="/contact">Start a project</Link>
         </div>
       </div>

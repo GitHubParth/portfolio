@@ -3,7 +3,9 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Cover from '@/components/Cover'
 import { Opening, Rise } from '@/components/Reveal'
+import JsonLd from '@/components/JsonLd'
 import { projects } from '@/content/projects'
+import { meta, projectData } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const p = projects.find((x) => x.slug === slug)
   if (!p) return {}
-  return { title: p.name, description: p.summary, openGraph: { title: p.name, description: p.summary, images: p.image ? [p.image] : undefined } }
+  return meta({ title: p.name, path: `/projects/${p.slug}`, description: `${p.summary} A project by Parth Padhiar.`, image: p.image && !p.phone ? { url: p.image, alt: p.alt } : undefined })
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -25,6 +27,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(i + 1) % projects.length]
   return (
     <>
+      <JsonLd graph={projectData(p)} />
       <article>
         <header className="story-head field solid" data-nav="ground">
           <div className="wrap">

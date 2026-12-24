@@ -1,8 +1,8 @@
-import type { Metadata } from 'next'
 import Ask from '@/components/Ask'
 import Journey from '@/components/Journey'
+import { meta } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'Process', description: 'How one tap travels through a product, from the button to the database and back.' }
+export const metadata = meta({ title: 'Process', path: '/process', description: 'How Parth Padhiar builds software: one tap followed through a product, from the button to the database and back.' })
 
 export default function Process() {
   return (

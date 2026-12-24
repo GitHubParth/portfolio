@@ -21,16 +21,23 @@ const css = (el: Element, name: string) => {
   return new THREE.Vector3(c.r, c.g, c.b)
 }
 
+/** One rem over its usual 16px: large screens scale the whole page up. */
+const rootScale = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16
+/** The same as --page in the stylesheet. */
+const pageWidth = (W: number) => Math.min(W, 1760 * rootScale())
+
 /** Where the portrait stands on the first screen, in css pixels. */
 export function heroFrame(W: number, H: number, narrow: boolean) {
   if (narrow) {
-    const top = 64 + W * 0.42
+    // Matches .hero-portrait in the stylesheet.
+    const top = 64 + W * (W / H >= 0.7 && W / H <= 0.9 ? 0.325 : 0.42)
     const height = Math.max(150, Math.min(W * 1.02, H - top - 236))
     return { left: (W - height * 0.8) / 2, top, height, width: height * 0.8 }
   }
-  const height = Math.min(H * 0.86, W * 0.5)
+  const page = pageWidth(W)
+  const height = Math.min(H * 0.86, page * 0.5)
   const width = height * 0.8
-  return { left: W - width - W * 0.045, top: H - height, height, width }
+  return { left: W - width - (W - page) / 2 - page * 0.045, top: H - height, height, width }
 }
 
 export type Engine = {
@@ -60,7 +67,8 @@ export function createEngine(canvas: HTMLCanvasElement, host: HTMLElement, proje
   // ---- uniforms, shared by the three materials
   const u = {
     uRift: { value: 0 }, uAspect: { value: 1 }, uCell: { value: 0.04 },
-    uGround: { value: css(host, '--ground') }, uInk: { value: css(host, '--ink') }, uAccent: { value: css(turned, '--accent') },
+    uInk: { value: css(host, '--ink') }, uAccent: { value: css(turned, '--accent') },
+    uTurn: { value: css(turned, '--ground') }, uTurnInk: { value: css(turned, '--ink') },
     uFrom: { value: 0 }, uTo: { value: 1 }, uT: { value: 0 }, uTime: { value: 0 }, uIntro: { value: 0 },
     uDpr: { value: 1 }, uUnit: { value: 1 }, uSize0: { value: 1 }, uDot: { value: 3 },
     uC0: { value: new THREE.Vector3() }, uC1: { value: new THREE.Vector3() },
@@ -139,7 +147,7 @@ export function createEngine(canvas: HTMLCanvasElement, host: HTMLElement, proje
     W = host.clientWidth
     H = host.clientHeight
     if (!W || !H) return
-    narrow = W / H < 0.9 || W < 760
+    narrow = W / H <= 0.9 || (W <= 760 && H > 520)
     const dpr = Math.min(window.devicePixelRatio || 1, narrow ? 2 : 1.75)
     renderer.setPixelRatio(dpr)
     renderer.setSize(W, H, false)
@@ -158,16 +166,18 @@ export function createEngine(canvas: HTMLCanvasElement, host: HTMLElement, proje
     // The work: right of the words on a desk, above them on a phone.
     if (narrow) {
       // Between the bar and the words, whatever is left on a small phone.
-      const tall = Math.min((W - 40) * 1.25, H * 0.5, H - 64 - 340)
+      const tall = W >= 600 ? Math.min((W - 80) * 1.25, H - 84 - 400) : Math.min((W - 40) * 1.25, H * 0.5, H - 64 - (W < 310 ? 400 : W < 400 ? 372 : 340))
       const w = tall / 2.5 / unit
       u.uPlane.value.set(w, w * 1.25)
       u.uGrid.value.set(113, 141)
-      u.uC1.value.set(0, 1 - (64 + tall / 2) / unit, w * 1.02)
+      u.uC1.value.set(0, 1 - ((W >= 600 ? 84 : 64) + tall / 2) / unit, w * 1.02)
     } else {
-      const w = Math.min(A * 0.545, 1.16, (H - 84) / unit / 1.25)
+      const k = rootScale()
+      const page = pageWidth(W)
+      const w = Math.min((page * (H <= 520 ? 0.255 : 0.2725)) / unit, 1.16, (H - (H <= 520 ? 132 : 84 * k)) / unit / 1.25)
       u.uPlane.value.set(w, w * 0.625)
       u.uGrid.value.set(160, 100)
-      u.uC1.value.set(A - w - 56 / unit, Math.min(0.06, 1 - 72 / unit - w * 0.625), Math.min(0.72, w * 0.68))
+      u.uC1.value.set(A - w - ((W - page) / 2 + (H <= 520 ? 24 : 56 * k)) / unit, Math.min(0.06, 1 - (72 * k) / unit - w * 0.625), Math.min(0.72, w * 0.68))
     }
     u.uDot.value = narrow ? 2.1 : 3.1
     loadTextures()
@@ -266,7 +276,7 @@ export function createEngine(canvas: HTMLCanvasElement, host: HTMLElement, proje
   const tilt = { x: 0, y: 0 }
 
   const colour = {
-    ground: css(host, '--ground'), ink: css(host, '--ink'),
+    ink: css(host, '--ink'),
   }
   let last = performance.now()
   const t0 = last
@@ -289,7 +299,6 @@ export function createEngine(canvas: HTMLCanvasElement, host: HTMLElement, proje
       // Ease back to the front, by the nearest way round.
       turn -= Math.sin(turn) * dt * 0.5
     }
-    u.uGround.value.lerp(colour.ground, 1 - Math.exp(-dt * 14))
     u.uInk.value.lerp(colour.ink, 1 - Math.exp(-dt * 14))
     u.uTime.value = time
     u.uIntro.value = printed ? clamp((now - printed) / 1500) : 0
@@ -304,9 +313,10 @@ export function createEngine(canvas: HTMLCanvasElement, host: HTMLElement, proje
     setProgress: (v) => (target = v),
     setVisible: (on) => (visible = on),
     recolour: () => {
-      colour.ground = css(host, '--ground')
       colour.ink = css(host, '--ink')
       u.uAccent.value.copy(css(turned, '--accent'))
+      u.uTurn.value.copy(css(turned, '--ground'))
+      u.uTurnInk.value.copy(css(turned, '--ink'))
     },
     dispose: () => {
       cancelAnimationFrame(raf)

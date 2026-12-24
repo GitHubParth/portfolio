@@ -1,14 +1,16 @@
-import type { Metadata } from 'next'
 import Ask from '@/components/Ask'
+import JsonLd from '@/components/JsonLd'
 import Portrait from '@/components/Portrait'
 import { Rise } from '@/components/Reveal'
 import Story from '@/components/Story'
+import { meta, profile } from '@/lib/seo'
 
-export const metadata: Metadata = { title: 'About', description: 'Parth Padhiar, a developer in India who follows a feature from the button to the database.' }
+export const metadata = meta({ title: 'About', path: '/about', description: 'Parth Padhiar is a full-stack developer in India, writing code since 2018. The path from HTML and CSS to React, React Native and Ruby on Rails.' })
 
 export default function About() {
   return (
     <>
+      <JsonLd graph={[profile]} />
       <section className="about field solid" data-nav="ground">
         <div className="wrap about-grid">
           <Portrait />

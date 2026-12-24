@@ -32,11 +32,10 @@ export type Project = {
   points?: { title: string; body: string }[]
 }
 
-/** The four on the front page also have a particle sculpture. */
+/** The five on the front page also have a particle sculpture. */
 export type Featured = Project & {
   short: string
   image: string
-  links: { label: string; href: string }[]
   imageMobile: string
   /** Starting angle of the particle sculpture, in radians: [x, y]. */
   angle: [number, number]
@@ -44,7 +43,7 @@ export type Featured = Project & {
   phoneScale?: number
 }
 
-/** The four pieces the particles turn into, in order. */
+/** The five pieces the particles turn into, in order. */
 export const featured: Featured[] = [
   {
     slug: 'cinemapro',
@@ -56,7 +55,7 @@ export const featured: Featured[] = [
     headline: 'A film set, run from one place',
     summary:
       'One workspace for production houses and the talent, crew and vendors they hire, from the script to the last invoice.',
-    role: 'Built with a team. I work on both the React app and the Rails API, most of it on events, venues, seating and guest passes.',
+    role: 'Built with a team, across the React app and the Rails API. I created CineStore, its marketplace, and work on events and guest passes.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Ruby on Rails', 'PostgreSQL', 'Sidekiq', 'Razorpay'],
     links: [{ label: 'Visit cinemapro.in', href: 'https://cinemapro.in' }],
     image: '/work/cinemapro.webp',
@@ -64,8 +63,8 @@ export const featured: Featured[] = [
     alt: 'CinemaPro home page: Synchronize the Cinematic Ecosystem',
     points: [
       { title: 'Production', body: 'Scripts, shooting schedules, call sheets, budgets, expenses and invoices sit in one project instead of a folder of spreadsheets.' },
-      { title: 'CineStore', body: 'A marketplace where vendors list equipment, catering and locations, and productions ask for quotes and compare bids.' },
-      { title: 'Events and venues', body: 'My main area: venue seating arrangements, guest lists, RSVPs, QR passes and the WhatsApp messages that deliver them.' },
+      { title: 'CineStore', body: 'The marketplace I created: vendors list equipment, catering and locations, and productions ask for quotes and compare bids.' },
+      { title: 'Events and venues', body: 'Also my area: venue seating arrangements, guest lists, RSVPs, QR passes and the WhatsApp messages that deliver them.' },
       { title: 'Access', body: 'Production houses, crew, vendors and administrators each sign in to their own view of the same data.' },
     ],
     angle: [-0.25, -0.5],
@@ -81,8 +80,8 @@ export const featured: Featured[] = [
     headline: 'Premiere night, invite to seat',
     summary:
       'Invitations go out on WhatsApp and email, replies land in one list, and every guest gets a QR pass that staff scan at the door.',
-    role: 'I built the Android and iPhone app on the same API as the website, so an event made on a phone is the same record everywhere.',
-    stack: ['React Native', 'Expo', 'TypeScript', 'Ruby on Rails', 'Razorpay', 'Cloudflare R2'],
+    role: 'I created the whole flow, from the first invitation to the scan at the door: the Rails API, the website and the phone app.',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Ruby on Rails', 'PostgreSQL', 'Redis', 'Sidekiq', 'Razorpay', 'Cloudflare R2'],
     links: [{ label: 'Visit moviepremiere.in', href: 'https://moviepremiere.in' }],
     onPhone: { src: '/work/phone.webp', alt: 'A Movie Premiere invitation, answered on WhatsApp' },
     image: '/work/premiere.webp',
@@ -93,7 +92,7 @@ export const featured: Featured[] = [
       { title: 'Two sides, one install', body: 'Guests open passes and reply to invitations. Production houses create events, manage lists and scan at the entrance.' },
       { title: 'Passes that work offline', body: 'Saved passes open full screen at the gate with no signal, which is when cinema lobbies need them most.' },
       { title: 'Numbered seats', body: 'Organisers assign passes to any seat or to exact ones, with a seat map that holds a seat while they decide.' },
-      { title: 'Parity, tracked', body: 'Every area of the web dashboard is listed with its status in the app, so nobody has to guess what works on a phone.' },
+      { title: 'One API behind it all', body: 'Bookings, payments, messages and live alerts run through one Rails API, covered by more than 1,500 automated tests.' },
     ],
     angle: [-0.08, -0.45],
   },
@@ -130,31 +129,155 @@ export const featured: Featured[] = [
     in: ['products'],
     name: 'UI Components',
     short: 'UI kit',
-    headline: '27 parts for serious dashboards',
+    headline: 'Admin screens, ready to build',
     summary:
-      'A React and TypeScript library of buttons, inputs, modals and a full data table, published on npm for anyone to install.',
-    role: 'Written by hand, without Radix or Headless UI underneath. One cube for each component.',
+      'A React and TypeScript library of buttons, form fields, dialogs and a full data table, redesigned with light and dark modes and its own docs.',
+    role: 'Designed and written by me, without Radix or Headless UI underneath.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Formik', 'Vite'],
     links: [
       { label: 'See it on npm', href: 'https://www.npmjs.com/package/@thepadhiar/ui-components' },
       { label: 'Read the code', href: 'https://github.com/GitHubParth/ui-components' },
     ],
-    image: '/work/ui.webp',
-    imageMobile: '/work/ui-m.webp',
-    alt: 'The data table from the UI Components library, with sample employees',
-    second: { src: '/work/ui-2.webp', alt: 'Text, select and multi-select inputs from the library' },
+    image: '/work/library.webp',
+    imageMobile: '/work/library-m.webp',
+    alt: 'UI Components front page, with a members screen built from the library',
+    second: { src: '/work/library-2.webp', alt: 'The data table page in the docs, with live options and code to copy' },
     points: [
       { title: 'A real data table', body: 'Search, column filters, sorting and pages, in the browser or on the server, in three visual styles.' },
-      { title: 'Forms without the wiring', body: 'Nine Formik versions bind to a field by name and show its validation errors on their own.' },
-      { title: 'Typed all the way', body: 'Every prop, option and callback has an exported interface, so the editor answers before the docs do.' },
-      { title: 'Only what you import', body: 'It ships as tree-shakeable modules and Tailwind class names, with no stylesheet to fight.' },
+      { title: 'Forms without the wiring', body: 'All ten inputs have a Formik version that binds to a field by name and shows its validation errors on its own.' },
+      { title: 'Docs you can play with', body: 'Every component has a page with a live preview, controls to change it, code to copy and a table of its props.' },
+      { title: 'Your colours, once', body: 'Colours, corners and shadows are CSS variables. Change them in one place and every component follows.' },
     ],
     angle: [0.5, -0.7],
     phoneScale: 0.8,
   },
+  {
+    slug: 'whatsapp-gateway',
+    kind: 'Messaging API and console',
+    year: '2026',
+    in: ['products'],
+    name: 'WhatsApp Gateway',
+    short: 'Gateway',
+    headline: 'One switchboard for WhatsApp',
+    summary:
+      'One API that lets several products send and receive WhatsApp messages, from the company’s numbers or their customers’ own.',
+    role: 'I built all of it: the API and its workers, the sign-up flow, the operations console and the public site with its developer guide.',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Next.js', 'TypeScript', 'Three.js', 'Docker'],
+    links: [{ label: 'Visit the live site', href: 'https://whatsapp-gateway.srv786253.hstgr.cloud/' }],
+    image: '/work/gateway.webp',
+    imageMobile: '/work/gateway-m.webp',
+    alt: 'WhatsApp Gateway console with message counts and problems that need attention, sample data',
+    second: { src: '/work/gateway-2.webp', alt: 'WhatsApp Gateway front page: One switchboard for all your WhatsApp traffic' },
+    points: [
+      { title: 'Connected in one window', body: 'A customer signs in with Meta and picks a number. The gateway stores the token encrypted, registers the number and sets up its webhooks.' },
+      { title: 'Never sent twice', body: 'A request is checked, saved and queued, then answered at once. If a product retries, it gets the same message back instead of a second one.' },
+      { title: 'Replies find their way home', body: 'Replies and delivery updates go to the product that sent the message, signed, and retried if that product is down.' },
+      { title: 'Problems come first', body: 'The console opens on what needs attention: failing numbers, events that are stuck and names that Meta rejected.' },
+    ],
+    angle: [0.12, -0.5],
+    phoneScale: 0.88,
+  },
 ]
 
 const more: Project[] = [
+  {
+    slug: 'ddcet',
+    name: 'DDCET',
+    kind: 'Exam preparation',
+    year: '2026',
+    in: ['products', 'websites'],
+    headline: 'Practice for the exam that counts',
+    summary: 'A preparation platform for diploma students in Gujarat who sit the DDCET, the entrance test for degree engineering.',
+    role: 'A Softcoding Solutions project. I worked on the site and wrote most of the API behind it.',
+    stack: ['React', 'Vite', 'Tailwind CSS'],
+    links: [{ label: 'Visit ddcet.in', href: 'https://ddcet.in' }],
+    image: '/work/ddcet.webp',
+    alt: 'DDCET front page: Crack DDCET. Get admission into reputed college.',
+    second: { src: '/work/ddcet-2.webp', alt: 'DDCET features: free assessment, daily practice, essential learning and challenging a friend' },
+    points: [
+      { title: 'The real paper, timed', body: 'Mock tests follow the exam: 100 questions in 150 minutes, with its negative marking.' },
+      { title: 'Know where you stand', body: 'Each test ends in a ranking and an analysis of weak topics, with the answers explained.' },
+      { title: 'Two languages', body: 'Study notes follow the syllabus in both English and Gujarati.' },
+      { title: 'Students, faculty, institutes', body: 'Students can sign up alone or through their institute, where faculty and administrators have their own sign-in.' },
+    ],
+  },
+  {
+    slug: 'ddcet-api',
+    name: 'DDCET API',
+    kind: 'Backend for exam preparation',
+    year: '2026',
+    in: ['products'],
+    headline: 'The exam hall behind the site',
+    summary: 'The Rails API that runs DDCET: papers, live exams, daily practice, results, payments and a separate space for every institute.',
+    role: 'I wrote most of it, working with one other developer.',
+    stack: ['Ruby on Rails', 'PostgreSQL', 'Redis', 'Sidekiq', 'Action Cable', 'Razorpay', 'AWS S3'],
+    links: [{ label: 'Visit ddcet.in', href: 'https://ddcet.in' }],
+    print: ['Pens', 'down'],
+    points: [
+      { title: 'Live exams', body: 'Students sit the same paper together. A changed closing time reaches every open exam screen at once, and so do the ranks.' },
+      { title: 'A space for each institute', body: 'Every institute keeps its students, batches and papers in its own part of the database.' },
+      { title: 'Work on a timer', body: 'Scheduled jobs prepare the daily practice, hand in papers when time runs out and send reminders.' },
+      { title: 'Payments that add up', body: 'Packages and papers are paid for through Razorpay, and every payment event is logged.' },
+    ],
+  },
+  {
+    slug: 'keya-reyaan',
+    name: 'Keya Reyaan Show',
+    kind: 'Kids’ quiz show',
+    year: '2026',
+    in: ['websites', 'products'],
+    headline: 'A quiz show with a front door',
+    summary: 'The home of a YouTube quiz show for children aged 4 to 12, where families watch, play, apply to take part and book events.',
+    role: 'I worked on the site and wrote most of the API behind it.',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Razorpay'],
+    links: [{ label: 'Visit keyareyaan.com', href: 'https://keyareyaan.com' }],
+    image: '/work/keya.webp',
+    alt: 'Keya Reyaan Show front page: Where Learning Meets Laughter!',
+    second: { src: '/work/keya-2.webp', alt: 'How the Keya Reyaan Show works: 15 questions, prizes and fun segments' },
+    points: [
+      { title: 'From viewer to contestant', body: 'Children can play the quiz online, and parents can apply for a place on the show.' },
+      { title: 'Events you can book', body: 'Workshops, parties and play areas have their own pages, with booking and online payment.' },
+      { title: 'The show behind the show', body: 'An admin area holds the question banks, participants, sponsors, events and rewards.' },
+    ],
+  },
+  {
+    slug: 'quiz-show-api',
+    name: 'Quiz Show API',
+    kind: 'Backend for a kids’ show',
+    year: '2026',
+    in: ['products'],
+    headline: 'The control room of a quiz show',
+    summary: 'The Rails API behind the Keya Reyaan Show: question banks, contestants, live quizzes, event bookings and payments.',
+    role: 'I wrote most of it, working with one other developer.',
+    stack: ['Ruby on Rails', 'PostgreSQL', 'Redis', 'Action Cable', 'Razorpay', 'AWS S3'],
+    links: [{ label: 'Visit keyareyaan.com', href: 'https://keyareyaan.com' }],
+    print: ['Final', 'answer?'],
+    points: [
+      { title: 'Runs the show live', body: 'The host’s controls highlight an answer, open an explanation or start the prize wheel on the contestant’s screen.' },
+      { title: 'The last place sells once', body: 'Bookings for an event are taken one at a time, so two parents can never both get the last place.' },
+      { title: 'Check-in at the door', body: 'Staff scan a QR pass or type its code, add walk-ins and keep the play-time timers.' },
+      { title: 'Questions in bulk', body: 'Question sets are loaded from spreadsheets and picked at random for each quiz.' },
+    ],
+  },
+  {
+    slug: 'kidsnearby',
+    name: 'KidsNearby',
+    kind: 'Family activities marketplace',
+    year: '2026',
+    in: ['products', 'websites'],
+    headline: 'Where to take the kids today',
+    summary: 'A place for parents to find and book play areas, events, attractions and birthday parties near them. It is in preview, with sample data.',
+    role: 'I built the web app, the API and the background worker.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis'],
+    links: [{ label: 'See the preview', href: 'https://kidsnearby.in' }],
+    print: ['Out', 'to play'],
+    points: [
+      { title: 'For parents', body: 'Search by city, compare places, send an enquiry, book a slot and keep passes and receipts in one account.' },
+      { title: 'For businesses', body: 'Owners list a place, take bookings, answer enquiries and run the reception desk from the same screens.' },
+      { title: 'Checked before it shows', body: 'Every listing is reviewed by an administrator before parents see it.' },
+      { title: 'Tested end to end', body: 'Browser tests walk through bookings, refunds and check-in, on top of the API’s own tests.' },
+    ],
+  },
   {
     slug: 'impress-site-desk',
     name: 'Impress Site Desk',
@@ -469,7 +592,7 @@ const more: Project[] = [
   },
 ]
 
-/** Everything, newest first, with the front-page four leading. */
+/** Everything, newest first, with the front-page five leading. */
 export const projects: Project[] = [...featured, ...more.toSorted((a, b) => b.year.localeCompare(a.year))]
 
 export const inCategory = (id: Category) => projects.filter((p) => p.in.includes(id))

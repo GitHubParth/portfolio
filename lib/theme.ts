@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from 'react'
 
 export type Theme = 'light' | 'dark'
-const read = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+const read = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
 /** Swap ink and paper across the whole site, opening from the given point. */
 export function flipTheme(x: number, y: number) {
@@ -10,7 +10,7 @@ export function flipTheme(x: number, y: number) {
   const apply = () => {
     root.dataset.theme = read() === 'dark' ? 'light' : 'dark'
     try {
-      localStorage.setItem('theme', root.dataset.theme)
+      localStorage.setItem('lamp', root.dataset.theme)
     } catch {}
     dispatchEvent(new Event('themechange'))
   }
@@ -34,6 +34,6 @@ export function useTheme() {
       return () => removeEventListener('themechange', cb)
     },
     read,
-    () => 'light',
+    () => 'dark',
   )
 }

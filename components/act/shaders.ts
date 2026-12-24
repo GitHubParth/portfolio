@@ -26,13 +26,13 @@ export const backdropVert = /* glsl */ `
 `
 export const backdropFrag = /* glsl */ `
   varying vec2 vUv;
-  uniform vec3 uInk, uAccent;
+  uniform vec3 uTurn, uAccent;
   ${rift}
   void main(){
     float v = riftValue(vUv), o = riftOpen();
     // Unopened cells stay clear, so the name behind them is torn away with the ground.
     float open = step(v, o) * step(0.0001, uRift);
-    vec3 c = uInk;
+    vec3 c = uTurn;
     float edge = step(o - 0.035, v) * step(v, o) * step(0.02, uRift) * step(uRift, 0.985);
     c = mix(c, uAccent, edge);
     gl_FragColor = vec4(c * open, open);
@@ -41,7 +41,7 @@ export const backdropFrag = /* glsl */ `
 
 export const dotsVert = /* glsl */ `
   precision highp float;
-  attribute vec4 s0, s1, s2, s3, s4;
+  attribute vec4 s0, s1, s2, s3, s4, s5;
   attribute vec4 rnd;
   attribute vec3 tint;
   attribute float idx;
@@ -58,7 +58,7 @@ export const dotsVert = /* glsl */ `
   uniform vec2 uMouse;
   uniform float uPush;
   uniform sampler2D uTex;
-  uniform vec3 uGround, uInk, uAccent;
+  uniform vec3 uInk, uTurnInk, uAccent;
   varying vec3 vCol;
   varying float vA;
   varying float vSq;
@@ -73,7 +73,7 @@ export const dotsVert = /* glsl */ `
       vec3 p = uTilt * vec3((uv - 0.5) * 2.0 * uPlane, 0.0);
       return vec4(p + vec3(uC1.xy, 0.0), r < uGrid.y ? 1.0 : 0.0);
     }
-    vec4 s = k < 0.5 ? s0 : k < 1.5 ? s1 : k < 3.5 ? s2 : k < 5.5 ? s3 : s4;
+    vec4 s = k < 0.5 ? s0 : k < 1.5 ? s1 : k < 3.5 ? s2 : k < 5.5 ? s3 : k < 7.5 ? s4 : s5;
     vec3 c = k < 0.5 ? uC0 : uC1;
     return vec4(R * s.xyz * c.z + vec3(c.xy, 0.0), s.w);
   }
@@ -116,7 +116,7 @@ export const dotsVert = /* glsl */ `
     gl_Position.xy = sp / vec2(uAspect, 1.0) * gl_Position.w;
 
     vec2 uv = gl_Position.xy / gl_Position.w * 0.5 + 0.5;
-    vec3 ink = riftValue(uv) < riftOpen() ? uGround : uInk;
+    vec3 ink = riftValue(uv) < riftOpen() ? uTurnInk : uInk;
 
     // The portrait is a halftone: dark tones get big dots on paper, light tones on black.
     float w0 = a.w;

@@ -3,18 +3,22 @@ export const site = {
   first: 'Parth',
   last: 'Padhiar',
   name: 'Parth Padhiar',
-  // Used for share links and the sitemap. Set NEXT_PUBLIC_SITE_URL when you deploy.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
+  // The address search engines should list. Used in every page's tags, the sitemap and share links.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://parthpadhiar.vercel.app',
+  /** The blue line and the text under it in search results. */
+  title: 'Parth Padhiar | Full-stack developer in India',
   description:
-    'Full-stack developer in India. I build the half of a product you see, and the half you don’t.',
-  email: 'parthpadhiar2002@protonmail.com',
+    'Parth Padhiar is a full-stack developer in India who builds websites, web apps and mobile apps with React, Next.js, React Native and Ruby on Rails.',
+  /** The code from Google Search Console, "HTML tag" method: only what is inside content="...". */
+  googleVerification: '',
+  email: 'parthpadhiar2002@gmail.com',
 
   /**
    * TO CHANGE YOUR PHOTO: put the new file in /public and point `src` at it.
    * Any size works; it is cropped to a 4:5 frame. `focusY` picks what stays in
    * view when the picture is taller than the frame (0 = top, 1 = bottom).
    */
-  portrait: { src: '/portrait.png', alt: 'Parth Padhiar', focusY: 0 },
+  portrait: { src: '/portrait.webp', alt: 'Parth Padhiar', focusY: 0 },
 
   social: [
     { label: 'GitHub', href: 'https://github.com/GitHubParth' },
@@ -36,8 +40,8 @@ export const roles = ['Full-stack developer', 'React developer', 'Rails develope
 
 /** Your story, newest first. Add a year and the page follows. */
 export const story: { year: number; title: string; body: string }[] = [
-  { year: 2026, title: 'Shipping on my own name', body: 'My component library went up on npm. The Movie Premiere app, the Impress site desk and its field app, and Watchdesk followed in the same year.' },
-  { year: 2025, title: 'Into film production', body: 'In April I joined the team building CinemaPro, on the React app and the Rails API at once. Events, venues and guest passes became my corner.' },
+  { year: 2026, title: 'Shipping on my own name', body: 'My component library went up on npm. Movie Premiere, the Impress site desk, Watchdesk and the APIs behind DDCET and the Keya Reyaan Show followed. A WhatsApp gateway for every product we run closed the year.' },
+  { year: 2025, title: 'Into film production', body: 'In April I joined the team building CinemaPro, on the React app and the Rails API at once. I created CineStore, its marketplace, and took on events and guest passes.' },
   { year: 2024, title: 'Client work and first Rails', body: 'Real Studios went live, then a community directory, a research centre and a messaging platform. That summer I wrote my first Rails app.' },
   { year: 2023, title: 'College, hackathons, a festival', body: 'Tickets for a tech festival, a government portal in a hackathon, a leave system for our faculty, and the first version of this portfolio.' },
   { year: 2020, title: 'Opened a GitHub account', body: 'January. The first repository was called PaRtH, capitals and all.' },

@@ -14,9 +14,9 @@ function Disc({ id, name }: { id: string; name: string }) {
       {[92, 84, 76, 68, 60, 52].map((r) => (
         <circle key={r} r={r} fill="none" stroke="var(--groove)" strokeWidth="1.6" strokeDasharray={`${r * 1.7} ${r * 0.4}`} />
       ))}
-      <circle r="38" fill="var(--pine)" />
+      <circle r="38" fill="var(--rich)" />
       <path id={`arc-${id}`} d="M-26 0A26 26 0 0 1 26 0" fill="none" />
-      <text fontSize="8" fontWeight="600" fill="var(--paper)" textAnchor="middle">
+      <text fontSize="8" fontWeight="600" fill="var(--pale)" textAnchor="middle">
         <textPath href={`#arc-${id}`} startOffset="50%">{name}</textPath>
       </text>
       <circle r="4" fill="var(--ground)" />

@@ -59,18 +59,18 @@ test('each featured project can be reached from the index and opens its story', 
   await expect(page.locator('h1')).toHaveText(featured.at(-1)!.name)
 })
 
-test('the cord turns the light off and the choice is kept', async ({ page }) => {
+test('the cord turns the light on and the choice is kept', async ({ page }) => {
   await page.goto('/work')
   await page.locator('.cord').click()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   await page.reload()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   const b = (await page.locator('.cord').boundingBox())!
   await page.mouse.move(b.x + b.width / 2, b.y + b.height - 14)
   await page.mouse.down()
   await page.mouse.move(b.x + b.width / 2, b.y + b.height + 60, { steps: 8 })
   await page.mouse.up()
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 })
 
 test('the navigation opens every page at its top, and the curtain lifts', async ({ page, isMobile }) => {
@@ -148,3 +148,17 @@ test('with reduced motion everything is a plain, readable page', async ({ page }
 test('old addresses still lead somewhere', async ({ page }) => {
   for (const old of ['/about', '/skills', '/work', '/blog']) expect((await page.goto(old))?.status()).toBe(200)
 })
+
+for (const [width, height] of [[1896, 913], [1440, 700], [1280, 620], [1920, 1080], [1366, 768]])
+  test(`the name and the words under it do not touch at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await page.waitForTimeout(1500)
+    const gap = await page.evaluate(() => {
+      const name = document.querySelector('.half-2')!
+      const letters = name.getBoundingClientRect().top + parseFloat(getComputedStyle(name).fontSize) * 0.69
+      return document.querySelector('.hero-copy')!.getBoundingClientRect().top - letters
+    })
+    expect(gap).toBeGreaterThan(24)
+    expect(gap).toBeLessThan(80)
+  })
