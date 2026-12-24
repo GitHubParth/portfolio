@@ -1,70 +1,37 @@
-# Getting Started with Create React App
+# Parth Padhiar, portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A multi-page portfolio in Next.js 16 (App Router), React 19 and TypeScript, with three.js, GSAP, anime.js, Framer Motion and Lenis.
 
-## Available Scripts
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build
+npm start
+npm test           # Playwright: builds the site and checks it on desktop and phone
+```
 
-In the project directory, you can run:
+## Pages
 
-### `npm start`
+| Address | What is there |
+| --- | --- |
+| `/` | Portrait made of dots, four featured projects, four rooms of work |
+| `/work` | Every project, with a filter, and the latest GitHub repositories |
+| `/work/products`, `websites`, `mobile`, `ai` | One room each, as stacked cards |
+| `/projects/<slug>` | The story of one project |
+| `/process`, `/about`, `/contact` | How a tap travels, who I am, how to write |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Changing things
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Everything you would want to edit is in `content/`.
 
-### `npm test`
+- **Photo:** put the file in `public/` and point `portrait.src` in `content/site.ts` at it. The dots on the front page and the picture on `/about` both follow. A cut-out with a transparent background looks best. `focusY` chooses what stays in view when the picture is tall.
+- **Colours:** `--paper` (the light background), `--pine` and `--sage` at the top of `app/globals.css`.
+- **Logo:** `components/Logo.tsx`, with the browser icons in `app/icon.svg` and `app/apple-icon.png`, and a copy to use elsewhere in `public/logo.svg`.
+- **Email, social links, menu, roles, timeline, tools:** `content/site.ts`.
+- **Projects:** `content/projects.ts`. Add an object to the list and it gets a sleeve on `/work`, a card in its rooms and its own page. Leave out `image` and give it two words in `print` instead if there is no screenshot. Pictures go in `public/work/`.
+- **GitHub list:** `components/Latest.tsx` reads the public repositories once a day. `HIDE` leaves some out.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Going live
 
-### `npm run build`
+Set `NEXT_PUBLIC_SITE_URL` to the real address, so share links and the sitemap are right.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)

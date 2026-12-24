@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.taste-skill
+test-results
+playwright-report
+.DS_Store
+npm-debug.log*
+legacy-cra
